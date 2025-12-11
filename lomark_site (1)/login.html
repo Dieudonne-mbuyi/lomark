@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Connexion - Lomark</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><div class="left"><a class="logo" href="index.html">Lomark</a></div></header>
+<main class="main-content">
+  <section class="auth-box">
+    <h2>Connexion</h2>
+    <input id="email" placeholder="Email" type="email">
+    <input id="password" placeholder="Mot de passe" type="password">
+    <button id="loginBtn" class="btn">Se connecter</button>
+    <p>Pas de compte ? <a href="register.html">Inscription</a></p>
+    <p id="loginMsg"></p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = "https://ramrjzpbhugenfbfnwqn.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJhbXJqenBiaHVnZW5mYmZud3FuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUyMTcxMjgsImV4cCI6MjA4MDc5MzEyOH0.KwYUzMjn0bXmJWHE_wPEgZURgfkxiDNq8iyDK9kL8WU";
+</script>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', ()=> initSidebar());
+document.getElementById('loginBtn').addEventListener('click', async ()=>{
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const u = await loginUser(email,password);
+  document.getElementById('loginMsg').textContent = u ? 'Connecté' : 'Erreur de connexion';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Publier - Lomark</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><div class="left"><div class="menu-btn" id="menuBtn3"><span></span><span></span><span></span></div><a class="logo" href="index.html">Lomark</a></div></header>
+
+<aside class="sidebar" id="sidebar3"><h3>Menu</h3></aside>
+
+<main class="main-content">
+  <section class="form-container">
+    <h2>Publier une annonce</h2>
+    <label>Titre<input id="title" placeholder="Titre de l'annonce"></label>
+    <label>Prix (FC)<input id="price" type="number" placeholder="Prix en FC"></label>
+    <label>Catégorie
+      <select id="category">
+        <option>Voitures berlines</option><option>Motos</option><option>Parcelles en vente</option>
+      </select>
+    </label>
+    <label>Description<textarea id="description" rows="6"></textarea></label>
+    <label>Contact<input id="contact" placeholder="téléphone"></label>
+    <button id="submitBtn" class="btn">Publier</button>
+    <p id="status"></p>
+  </section>
+</main>
+
+<footer>© 2025 Lomark</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = "https://ramrjzpbhugenfbfnwqn.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJhbXJqenBiaHVnZW5mYmZud3FuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUyMTcxMjgsImV4cCI6MjA4MDc5MzEyOH0.KwYUzMjn0bXmJWHE_wPEgZURgfkxiDNq8iyDK9kL8WU";
+</script>
+<script src="js/supabase.js"></script>
+<script src="js/posts.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', ()=> initSidebar());
+document.getElementById('submitBtn').addEventListener('click', async ()=>{
+  const form = {
+    title: document.getElementById('title').value.trim(),
+    price: document.getElementById('price').value.trim(),
+    category: document.getElementById('category').value,
+    description: document.getElementById('description').value.trim(),
+    contact: document.getElementById('contact').value.trim(),
+    seller_id: null
+  };
+  document.getElementById('status').textContent = 'Publication en cours...';
+  const res = await addPost(form);
+  document.getElementById('status').textContent = res ? 'Publié!' : 'Erreur';
+});
+</script>
+</body>
+</html>

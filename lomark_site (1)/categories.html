@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Catégories - Lomark</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><div class="left"><div class="menu-btn" id="menuBtn2"><span></span><span></span><span></span></div><a class="logo" href="index.html">Lomark</a></div></header>
+
+<aside class="sidebar" id="sidebar2"><h3>Menu</h3><ul><li><a href="index.html">Accueil</a></li><li><a href="add-ad.html">Publier</a></li><li><a href="listings.html">Annonces</a></li></ul></aside>
+
+<main class="main-content">
+  <section class="categories-container">
+    <h2 class="categories-title">Catégories</h2>
+    <div id="categories-grid" class="category-list"></div>
+  </section>
+</main>
+
+<footer>© 2025 Lomark</footer>
+
+<script>
+const CATEGORIES = [
+"Voitures berlines","Voitures 4x4","Pick-up","Camionnettes","Camions","Bus-Minibus",
+"Taxis","Motos","Scooters","Vélo","Pièces automobiles","Pneus","Batteries voitures",
+"Lubrifiants","Accessoires véhicules","Moteurs","Tricycles","Parcelles en vente",
+"Parcelles en location","Maisons en vente","Maisons en location","Chambres à louer","Bureaux",
+"Entrepôts","Fermes","Téléphones Android","iPhones","Tablettes","Laptops",
+"Ordinateurs de bureau","Moniteurs","Télévisions","Routeurs","Caméras de surveillance",
+"PlayStation","Haut-parleurs","Écouteurs","Chargeurs","Powerbanks","Congélateurs",
+"Frigos","Fours","Cuisinières","Mixeurs","Bouilloires","Machines à laver",
+"Ventilateurs","Climatiseurs","Moulins","Groupes électrogènes","Panneaux solaires",
+"Batteries solaires","Onduleurs","Lampes solaires","Chaises","Tables","Armoires",
+"Lits","Matelas","Canapés","Tapis","Décoration","Ustensiles cuisine",
+"Vêtements hommes","Vêtements femmes","Vêtements enfants","Chaussures hommes",
+"Chaussures femmes","Chaussures enfants","Sacs","Montres","Accessoires mode",
+"Perruques","Mèches","Crèmes soins","Produits capillaires","Parfums","Maquillage",
+"Riz","Haricot","Farine","Fufu","Viande","Poisson","Huile","Boissons","Semences",
+"Outils agricoles","Engrais","Produits vétérinaires","Pompes","Arrosoirs",
+"Machines industrielles","Scies","Soudeuses","Outils BTP","Pierres","Bois",
+"Sable","Ciment","Livres","Jouets","Fournitures scolaires","Instruments musique",
+"Matériel religieux","Sport","Smartphones réparables","Appareils défectueux",
+"Services","Location voitures"
+];
+
+function renderCategories(){
+  const grid = document.getElementById('categories-grid');
+  CATEGORIES.sort((a,b)=> a.localeCompare(b, 'fr'));
+  grid.innerHTML = '';
+  CATEGORIES.forEach(cat=>{
+    const a = document.createElement('a');
+    a.className = 'category-item';
+    a.href = cat.replaceAll(' ','_') + '.html';
+    a.textContent = cat;
+    grid.appendChild(a);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  renderCategories();
+  initSidebar();
+});
+</script>
+
+<script src="js/sidebar.js"></script>
+</body>
+</html>

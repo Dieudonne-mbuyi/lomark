@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lomark - Marché Mbuji-Mayi</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="left">
+    <div class="menu-btn" id="menuBtn"><span></span><span></span><span></span></div>
+    <a class="logo" href="index.html">Lomark</a>
+  </div>
+  <nav class="topnav">
+    <a href="categories.html">Catégories</a>
+    <a href="add-ad.html">Publier</a>
+    <a href="listings.html">Annonces</a>
+    <a href="login.html">Connexion</a>
+  </nav>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <h3>Menu</h3>
+  <ul>
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="categories.html">Catégories</a></li>
+    <li><a href="add-ad.html">Publier une annonce</a></li>
+    <li><a href="listings.html">Voir les annonces</a></li>
+    <li><a href="login.html">Connexion</a></li>
+    <li><a href="register.html">Inscription</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">À propos</a></li>
+  </ul>
+</aside>
+
+<main class="main-content">
+  <section class="hero">
+    <h1>Bienvenue sur Lomark</h1>
+    <p>Vendez et achetez à Mbuji‑Mayi — 2 annonces gratuites par semaine.</p>
+    <a class="btn" href="add-ad.html">Publier une annonce</a>
+  </section>
+
+  <section class="latest">
+    <h2>Dernières annonces</h2>
+    <div id="latest-listings" class="product-grid">Chargement...</div>
+  </section>
+</main>
+
+<footer>© 2025 Lomark — Mbuji‑Mayi</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = "https://ramrjzpbhugenfbfnwqn.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJhbXJqenBiaHVnZW5mYmZud3FuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUyMTcxMjgsImV4cCI6MjA4MDc5MzEyOH0.KwYUzMjn0bXmJWHE_wPEgZURgfkxiDNq8iyDK9kL8WU";
+</script>
+<script src="js/supabase.js"></script>
+<script src="js/posts.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  initSidebar();
+  displayPosts('latest-listings');
+});
+</script>
+</body>
+</html>
